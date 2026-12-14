@@ -1,0 +1,5 @@
+node_modules/
+*.tgz
+.om-src/
+.DS_Store
+tmp/

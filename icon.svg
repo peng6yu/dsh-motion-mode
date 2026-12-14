@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Motion mode">
+  <rect x="3" y="3" width="58" height="58" rx="14" fill="#131214"/>
+  <rect x="9" y="19" width="46" height="26" rx="4" fill="#f4f1ea"/>
+  <rect x="9" y="19" width="46" height="5" fill="#131214" opacity="0.18"/>
+  <rect x="9" y="40" width="46" height="5" fill="#131214" opacity="0.18"/>
+  <rect x="14" y="24" width="12" height="16" rx="2" fill="#d7261e"/>
+  <rect x="30" y="24" width="8" height="16" rx="2" fill="#131214" opacity="0.28"/>
+  <rect x="42" y="24" width="8" height="16" rx="2" fill="#131214" opacity="0.28"/>
+  <path d="M19.4 28.6 25 32l-5.6 3.4z" fill="#f4f1ea"/>
+  <path d="M14 50h36" stroke="#d7261e" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M14 50v-3.4M23 50v-2.2M32 50v-4M41 50v-2.2M50 50v-3.4" stroke="#d7261e" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+</svg>

@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Swiss Style in ten seconds</title>
+<!--
+  motion-mode example · direction: swiss (style card)
+  A finished film: every value below is computed from t inside seek().
+  Render:  node scripts/render.mjs examples/swiss-grid/index.html --out examples/swiss-grid/out
+  The card's rules are layout facts, not captions:
+    1  a 12-column grid exists in the DOM (the rules are elements, not decoration)
+    2  one family; hierarchy is size and weight only
+    3  flush left — every block shares the same left edge (x = 96)
+    4  one red column leads, surrounded by white space
+    5  the end card is three facts and nothing else
+-->
+<style>
+  :root {
+    /* palette — the swiss card, and nothing else */
+    --paper: #F5F4F0;
+    --ink: #111111;
+    --red: #E30613;
+    --grey: #7A7A78;
+
+    /* timing — everything is derived from one beat */
+    --beat: .5s;
+    --quick: calc(var(--beat) / 4);
+    --move: calc(var(--beat) / 2);
+
+    /* the modular grid: 12 columns of 122 px, 24 px gutters, 96 px margins */
+    --edge: 96px;
+    --col: 122px;
+    --gutter: 24px;
+    --pitch: 146px;      /* col + gutter */
+    --content: 1728px;   /* edges 96 → 1824 */
+  }
+
+  html, body { margin: 0; height: 100%; background: var(--paper); overflow: hidden; }
+
+  #stage {
+    position: absolute; inset: 0; width: 1920px; height: 1080px;
+    background: var(--paper); color: var(--ink);
+    font-family: "Helvetica Neue", Helvetica, "Nimbus Sans", "Liberation Sans", Arial, sans-serif;
+    font-kerning: normal; text-rendering: geometricPrecision;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* one rule at the top and one at the foot: the page's only frame */
+  .rule { position: absolute; left: var(--edge); width: var(--content); height: 1px;
+          background: var(--ink); transform-origin: 0 50%; }
+
+  /* the twelve column rules — elements, because rule 1 is a layout fact */
+  .columns { position: absolute; left: var(--edge); top: 96px; width: var(--content); height: 888px; }
+  .columns i { position: absolute; top: 0; width: 1px; height: 100%; background: var(--ink);
+               opacity: .16; transform-origin: 50% 0; }  /* one per gutter — never through the type */
+
+  .scene { position: absolute; inset: 0; opacity: 0; }
+
+  h1 { position: absolute; margin: 0; font-weight: 700; letter-spacing: -.035em;
+       line-height: .92; white-space: nowrap; }
+  p  { position: absolute; margin: 0; font-weight: 400; font-size: 36px;
+       line-height: 1.3; color: var(--grey); letter-spacing: -.01em; }
+  .word { display: inline-block; will-change: transform; }
+
+  /* scene 1 — the numeral, the headline, the body */
+  #numeral { position: absolute; left: var(--edge); top: 196px; font-weight: 700;
+             font-size: 420px; line-height: .8; letter-spacing: -.06em; }
+  #s-grid h1 { left: var(--edge); top: 700px; font-size: 132px; }
+  #s-grid p  { left: var(--edge); top: 872px; }
+
+  /* scene 2 — one family, two weights */
+  #s-type h1 { left: var(--edge); top: 168px; font-size: 132px; }
+  #s-type .specimen { position: absolute; top: 372px; left: var(--edge);
+                      font-size: 300px; line-height: .86; letter-spacing: -.05em; }
+  #s-type .specimen .heavy { font-weight: 700; }
+  #s-type .specimen .light { font-weight: 400; color: var(--grey); margin-left: .07em; }
+  #s-type p  { left: var(--edge); top: 872px; }
+  #s-type .hair { position: absolute; left: var(--edge); top: 800px; height: 1px;
+                  width: calc(var(--pitch) * 4 - var(--gutter));
+                  background: var(--ink); transform-origin: 0 50%; }
+
+  /* scene 3 — one red column, type that does not move */
+  #red-block { position: absolute; left: var(--edge); top: 96px; width: var(--col); height: 888px;
+               background: var(--red); }
+  #s-red h1 { left: calc(var(--edge) + var(--pitch) * 3); top: 336px; font-size: 132px; }
+  #s-red p  { left: calc(var(--edge) + var(--pitch) * 3); top: 512px; }
+
+  /* scene 4 — three facts, flush left */
+  #s-end .fact { position: absolute; left: var(--edge); font-weight: 700; font-size: 64px;
+                 letter-spacing: -.025em; line-height: 1; white-space: nowrap; }
+  #s-end .fact:nth-child(1) { top: 300px; }
+  #s-end .fact:nth-child(2) { top: 392px; }
+  #s-end .fact:nth-child(3) { top: 484px; }
+  #s-end h1 { left: var(--edge); top: 700px; font-size: 132px; }
+  #s-end .credit { position: absolute; left: var(--edge); top: 880px; font-size: 28px;
+                   letter-spacing: .02em; color: var(--grey); font-weight: 400; }
+</style>
+
+<div id="stage">
+  <div class="rule" id="rule-top"></div>
+  <div class="rule" id="rule-foot"></div>
+
+  <div class="columns" id="columns">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+
+  <section class="scene" id="s-grid">
+    <div id="numeral">12</div>
+    <h1><span class="word">Twelve</span> <span class="word">columns</span></h1>
+    <p>Everything else is a decision.</p>
+  </section>
+
+  <section class="scene" id="s-type">
+    <h1><span class="word">One</span> <span class="word">typeface</span></h1>
+    <div class="specimen"><span class="heavy">Aa</span><span class="light">Aa</span></div>
+    <div class="hair"></div>
+    <p>Size is the hierarchy.</p>
+  </section>
+
+  <section class="scene" id="s-red">
+    <div id="red-block"></div>
+    <h1><span class="word">One</span> <span class="word">red</span></h1>
+    <p>It arrives, nothing else.</p>
+  </section>
+
+  <section class="scene" id="s-end">
+    <div class="fact">Twelve columns.</div>
+    <div class="fact">One typeface.</div>
+    <div class="fact">One red.</div>
+    <h1>Swiss Style</h1>
+    <div class="credit">motion-mode · style card `swiss` · 1950–1970</div>
+  </section>
+</div>
+
+<script>
+const PITCH = 146;          // one column + one gutter, in px
+const BEAT = 0.5;           // seconds, matches --beat
+
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeLock = x => 1 - Math.pow(1 - x, 5);   // arrives and stops dead
+const easeDrop = x => x * x;                    // falls into place
+const clamp01 = x => Math.min(1, Math.max(0, x));
+const span = (t, start, duration) => clamp01((t - start) / duration);
+
+const $ = id => document.getElementById(id);
+const scenes = [
+  { id: 's-grid', seconds: 3.0 },
+  { id: 's-type', seconds: 2.5 },
+  { id: 's-red',  seconds: 2.5 },
+  { id: 's-end',  seconds: 2.5 },
+];
+const nodes = scenes.map(s => $(s.id));
+const startOf = scenes.map((_, i) => scenes.slice(0, i).reduce((sum, s) => sum + s.seconds, 0));
+const total = scenes.reduce((sum, s) => sum + s.seconds, 0);
+
+const ruleTop = $('rule-top');
+const ruleFoot = $('rule-foot');
+const columnRules = [...document.querySelectorAll('#columns i')];
+const numeral = $('numeral');
+const redBlock = $('red-block');
+const words = id => [...$(id).querySelectorAll('.word')];
+
+// laid out once; measured never (a measurement inside seek would jitter the frames)
+ruleTop.style.top = '96px';
+ruleFoot.style.top = '983px';
+columnRules.forEach((el, i) => { el.style.left = `${(i + 1) * PITCH - 12}px`; });
+
+function setX(el, x) { el.style.transform = `translateX(${x.toFixed(2)}px)`; }
+
+function seekGrid(t) {
+  // the frame rules draw first: 0 → .22
+  const frame = easeOut(span(t, 0, .22));
+  ruleTop.style.transform = `scaleX(${frame})`;
+  ruleFoot.style.transform = `scaleX(${frame})`;
+
+  // the twelve column rules fall in order: .08 → .46
+  columnRules.forEach((el, i) => {
+    const p = easeOut(span(t, .08 + i * .022, .18));
+    el.style.transform = `scaleY(${p})`;
+  });
+
+  // the numeral slides in by whole columns and stops: one column per beat
+  const num = easeLock(span(t, .52, .26));
+  numeral.style.transform = `translateX(${((1 - num) * PITCH).toFixed(2)}px)`;
+  numeral.style.opacity = clamp01(num * 4);
+
+  // the headline snaps into its cell, one word per half-beat
+  words('s-grid').forEach((word, i) => {
+    const p = easeLock(span(t, 1.0 + i * .25, .2));
+    setX(word, (1 - p) * PITCH);
+    word.style.opacity = clamp01(p * 3);
+  });
+
+  // the body line settles last, on the third beat
+  const body = easeOut(span(t, 1.5, .24));
+  const p = $('s-grid').querySelector('p');
+  p.style.opacity = String(clamp01(body * 1.6));
+  p.style.transform = `translateY(${((1 - body) * 14).toFixed(2)}px)`;
+}
+
+function seekType(t) {
+  // the headline arrives from one column to the right, then holds
+  words('s-type').forEach((word, i) => {
+    const p = easeLock(span(t, i * .5, .22));
+    setX(word, (1 - p) * PITCH);
+    word.style.opacity = clamp01(p * 3);
+  });
+
+  // two weights of the same family settle onto the baseline
+  const heavy = easeOut(span(t, .5, .3));
+  const light = easeOut(span(t, .75, .3));
+  const spec = $('s-type').querySelector('.specimen');
+  spec.querySelector('.heavy').style.opacity = String(clamp01(heavy * 1.4));
+  spec.querySelector('.heavy').style.transform = `translateY(${((1 - heavy) * 26).toFixed(2)}px)`;
+  spec.querySelector('.light').style.opacity = String(clamp01(light * 1.4));
+  spec.querySelector('.light').style.transform = `translateY(${((1 - light) * 26).toFixed(2)}px)`;
+
+  // a hairline closes the block, then the body line lands
+  const hair = easeOut(span(t, 1.0, .22));
+  const hairEl = $('s-type').querySelector('.hair');
+  hairEl.style.transform = `scaleX(${hair})`;
+
+  const body = easeOut(span(t, 1.25, .24));
+  const p = $('s-type').querySelector('p');
+  p.style.opacity = String(clamp01(body * 1.6));
+  p.style.transform = `translateY(${((1 - body) * 14).toFixed(2)}px)`;
+}
+
+function seekRed(t) {
+  // the red column rises on the beat and stops dead; nothing else moves with it
+  const rise = easeDrop(span(t, 0, .34));
+  redBlock.style.transform = `translateY(${((1 - rise) * 984).toFixed(2)}px)`;
+
+  // the type is already in place when the red lands — it does not fade with it
+  words('s-red').forEach((word, i) => {
+    const p = easeLock(span(t, .5 + i * .25, .2));
+    setX(word, (1 - p) * PITCH);
+    word.style.opacity = clamp01(p * 3);
+  });
+
+  const body = easeOut(span(t, 1.0, .24));
+  const p = $('s-red').querySelector('p');
+  p.style.opacity = String(clamp01(body * 1.6));
+  p.style.transform = `translateY(${((1 - body) * 14).toFixed(2)}px)`;
+}
+
+function seekEnd(t) {
+  // three facts on successive half-beats, each snapped to the left edge
+  const facts = [...$('s-end').querySelectorAll('.fact')];
+  facts.forEach((el, i) => {
+    const p = easeLock(span(t, i * .25, .18));
+    el.style.opacity = String(clamp01(p * 3));
+    el.style.transform = `translateX(${((1 - p) * 22).toFixed(2)}px)`;
+  });
+
+  // the card's own headline, then the credit
+  const head = easeLock(span(t, .75, .22));
+  const h1 = $('s-end').querySelector('h1');
+  h1.style.opacity = String(clamp01(head * 3));
+  h1.style.transform = `translateX(${((1 - head) * PITCH).toFixed(2)}px)`;
+
+  const credit = easeOut(span(t, 1.05, .2));
+  const c = $('s-end').querySelector('.credit');
+  c.style.opacity = String(clamp01(credit * 1.6));
+  c.style.transform = `translateY(${((1 - credit) * 10).toFixed(2)}px)`;
+}
+
+function seek(t) {
+  const time = Math.min(Math.max(t, 0), total);
+  // hard cuts: one scene is on screen at a time, switched at the boundary
+  scenes.forEach((scene, index) => {
+    const local = time - startOf[index];
+    const on = local >= 0 && local < scene.seconds;
+    nodes[index].style.opacity = on ? '1' : '0';
+    if (!on) return;
+    if (index === 0) seekGrid(local);
+    if (index === 1) seekType(local);
+    if (index === 2) seekRed(local);
+    if (index === 3) seekEnd(local);
+  });
+}
+
+// the contract the renderer drives (see references/timing-contract.md)
+window.__MOTION__ = {
+  duration: total,
+  fps: 30,
+  ready: false,
+  settled: Promise.resolve(),
+  seek,
+  play() { this._playing = true; },
+  pause() { this._playing = false; },
+};
+
+seek(0);
+// the frame rules and the columns exist before the first scene plays
+ruleTop.style.transform = 'scaleX(0)';
+ruleFoot.style.transform = 'scaleX(0)';
+
+document.fonts.ready.then(() => { window.__MOTION__.ready = true; });
+
+// interactive preview only — never during a render
+if (!window.__MOTION_RENDER__) {
+  const origin = performance.now();
+  const tick = () => {
+    if (!window.__MOTION__._paused) seek(((performance.now() - origin) / 1000) % total);
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+} else {
+  window.__MOTION__.ready = false;
+  document.fonts.ready.then(() => { window.__MOTION__.ready = true; });
+}
+</script>
+</html>
