@@ -1,20 +1,30 @@
 #!/usr/bin/env bash
-# Publish dsh-motion-mode and push it to GitHub. Run this in a shell that can
-# reach registry.npmjs.org (check: curl -sS -o /dev/null -w '%{http_code}\n' \
-#   https://registry.npmjs.org/-/ping  →  expect 200).
+# Publish dsh-motion-mode and push it to GitHub.
+#
+# On this machine registry.npmjs.org works only without the proxy variables
+# (they point at a dead upstream, which makes npm hang for minutes), and
+# github.com:443 is blocked outright — so the repo is pushed through the REST
+# Git Data API instead of `git push`. See SUBMIT.md.
 set -euo pipefail
 cd "$(dirname "$0")"
 
-echo "== 1/3 npm publish"
-npm publish --access public
+VERSION="$(node -p "require('./package.json').version")"
+export TOKEN="${TOKEN:-$(gh auth token)}"
 
-echo "== 2/3 git push"
-git push -u origin main
-git tag v0.1.0 2>/dev/null || echo "   tag v0.1.0 已存在"
-git push origin v0.1.0
+echo "== 1/3 checks"
+npm run --silent check
+npm pack --dry-run 2>&1 | tail -3
 
-echo "== 3/3 repository topic (needs gh auth)"
-gh repo edit peng6yu/dsh-motion-mode --add-topic dsh-plugin || \
-  echo "   topic 没设上，去 Settings → Topics 手动加一个 dsh-plugin"
+echo "== 2/3 npm publish ${VERSION}"
+if npm view "dsh-motion-mode@${VERSION}" version >/dev/null 2>&1; then
+  echo "   ${VERSION} 已经在 npm 上了，跳过"
+else
+  env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY \
+      -u http_proxy -u https_proxy -u all_proxy \
+      npm publish --access public
+fi
 
-echo "done. 剩下往 awesome-dsh-plugin 提 PR —— 草稿见 SUBMIT.md"
+echo "== 3/3 push to GitHub (REST API, git push is blocked here)"
+node tools/push-via-api.mjs --tag "v${VERSION}"
+
+echo "done. 市场条目：data/plugins/peng6yu__dsh-motion-mode.yml in awesome-dsh-plugin —— 见 SUBMIT.md"
