@@ -1,0 +1,140 @@
+{
+  "name": "dsh-motion-mode",
+  "version": "0.1.0",
+  "description": "A motion-direction agent preset for DeepSeek Harness: Standard mode plus a film pass — choose one of 119 motion directions, plan it in scenes and beats, build a deterministic HTML composition, render it to MP4 with the bundled renderer, then watch the frames and fix what they show. Ships 23 style cards, 96 recipe cards and two scripts.",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "agent-preset",
+    "motion",
+    "animation",
+    "video",
+    "kinetic-type",
+    "skill"
+  ],
+  "license": "MIT",
+  "private": false,
+  "icon": "./icon.svg",
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "skills",
+    "locale",
+    "docs",
+    "licenses",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "LICENSE",
+    "ATTRIBUTION.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/peng6yu/dsh-motion-mode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/peng6yu/dsh-motion-mode/issues"
+  },
+  "homepage": "https://github.com/peng6yu/dsh-motion-mode#readme",
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.2-rc.1 <0.4.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-agent-instructions": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-agent-preset": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-command-compact": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-compaction-basic": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-compaction-tool-result-pruner": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-persona": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-skill-filesystem": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-time-context": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-tool-ask-user": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-tool-bash": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-tool-fs": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-tool-fs-search": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-tool-jobs": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-tool-office": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-tool-present": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-tool-pwsh": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-tool-skill": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-tool-todo": ">=0.2.2-rc.1 <0.3.0",
+    "@deepseek-ai/dsh-tool-web": ">=0.2.2-rc.1 <0.3.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-agent-instructions": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-agent-preset": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-command-compact": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-compaction-basic": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-compaction-tool-result-pruner": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-persona": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-skill-filesystem": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-time-context": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-tool-ask-user": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-tool-bash": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-tool-fs": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-tool-fs-search": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-tool-jobs": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-tool-office": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-tool-present": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-tool-pwsh": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-tool-skill": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-tool-todo": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-tool-web": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "check": "node tools/check-skills.mjs",
+    "prepublishOnly": "node tools/check-skills.mjs"
+  }
+}

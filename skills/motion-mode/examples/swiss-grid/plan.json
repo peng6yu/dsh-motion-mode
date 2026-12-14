@@ -1,0 +1,43 @@
+{
+  "direction": "swiss",
+  "title": "Swiss Style in ten seconds",
+  "canvas": { "w": 1920, "h": 1080, "fps": 30 },
+  "beat": 120,
+  "colors": ["#F5F4F0", "#111111", "#E30613", "#7A7A78"],
+  "scenes": [
+    {
+      "id": "grid",
+      "seconds": 3,
+      "headline": "Twelve columns",
+      "body": "Everything else is a decision.",
+      "move": "the twelve column rules draw down from the top rule, then the numeral slides in by whole columns and the headline snaps into its cell",
+      "rule": 1
+    },
+    {
+      "id": "type",
+      "seconds": 2.5,
+      "headline": "One typeface",
+      "body": "Size is the hierarchy.",
+      "move": "the headline arrives from one column to the right, and two weights of the same family settle onto the baseline",
+      "rule": 2
+    },
+    {
+      "id": "red",
+      "seconds": 2.5,
+      "headline": "One red",
+      "body": "It arrives, nothing else.",
+      "move": "one red column rises into the first column on the beat and stops dead; the type does not move",
+      "rule": 4
+    },
+    {
+      "id": "end",
+      "seconds": 2.5,
+      "headline": "Swiss Style",
+      "body": "Facts first.",
+      "move": "three facts snap into the left edge on successive half-beats, then a grey credit line lands and everything holds",
+      "rule": 3
+    }
+  ],
+  "seconds": 10.5,
+  "delivery": "mp4"
+}
