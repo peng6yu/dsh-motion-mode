@@ -26,6 +26,7 @@
     "skills",
     "locale",
     "docs",
+    "licenses",
     "icon.svg",
     "README.md",
     "README.zh.md",
@@ -131,5 +132,9 @@
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
+  },
+  "scripts": {
+    "check": "node tools/check-skills.mjs",
+    "prepublishOnly": "node tools/check-skills.mjs"
   }
 }

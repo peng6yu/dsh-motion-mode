@@ -73,6 +73,19 @@ A finished example (plan, composition, render) lives in
 Style cards are binding (their palette is the only palette); recipe cards are
 starting points for a film's shape.
 
+On top of that catalogue sits **`motion-library`**: OpenMotion's own 104
+creative-direction cards (bubble field, paper stop motion, liquid glass logo,
+editorial poster, multicam edit, …), shipped verbatim as data and searched with
+`node scripts/library.mjs list | grep | show` from that skill's directory. A
+card is where the catalogue is too abstract — it carries a worked-out
+Look / Motion / Type table to translate into tokens and beats.
+
+**`openmotion-vendor`** covers the rest of upstream, which is 267 MB and does not
+belong in a package: the Studio app, 1,380 project templates, design systems,
+component library, brand kits, docs and example films. Its
+`scripts/fetch-openmotion.mjs` pulls the checkout in one command
+(default `~/.dsh/motion/openmotion-main`).
+
 ## What is enforced, not suggested
 
 - **Reading time.** `0.5 s + 0.3 s per word` must fit each scene; the checker
@@ -95,13 +108,17 @@ starting points for a film's shape.
 ## Layout
 
 ```
-cordis.patch.yml                   the preset declaration (generated from standard)
-skills/motion-mode/SKILL.md        the seven stages
-skills/motion-mode/references/     action-script, motion-craft, motion-phrases,
-                                   timing-contract, build, review, sound-narrative
-skills/motion-mode/directions/     23 style cards, 96 recipe cards, catalog.json, INDEX.md
-skills/motion-mode/scripts/        motion.mjs, render.mjs
-skills/motion-mode/examples/       a finished film
+cordis.patch.yml                     the preset declaration (generated from standard)
+skills/motion-mode/SKILL.md          the seven stages
+skills/motion-mode/references/       action-script, motion-craft, motion-phrases,
+                                     timing-contract, build, review, sound-narrative
+skills/motion-mode/directions/       23 style cards, 96 recipe cards, catalog.json, INDEX.md
+skills/motion-mode/scripts/          motion.mjs, render.mjs
+skills/motion-mode/examples/         a finished film
+skills/motion-library/cards/         104 OpenMotion creative-direction cards (verbatim)
+skills/motion-library/scripts/       library.mjs — list / grep / show
+skills/openmotion-vendor/scripts/    fetch-openmotion.mjs — pull the full upstream tree
+licenses/Apache-2.0.txt              the upstream licence, verbatim
 ```
 
 ## Provenance and licence

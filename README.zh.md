@@ -45,6 +45,15 @@ node skills/motion-mode/scripts/render.mjs film/index.html --out film/out
 `skills/motion-mode/directions/INDEX.md` 是两类牌的一页索引。style 牌是绑定的（只用它的色板），
 recipe 牌是起手式。
 
+在这个目录之上还有 **`motion-library`**：OpenMotion 自己的 104 张创意方向卡
+（气泡场、纸偶定格、液态玻璃标志、编辑式海报、多机位剪辑……），原样带进包里当数据用，
+在那个 skill 目录下 `node scripts/library.mjs list | grep | show` 查。目录里的牌太抽象时，
+它给的是现成的 Look / Motion / Type 表，翻译成 token 和节拍就能用。
+
+**`openmotion-vendor`** 装的是上游剩下的部分——267 MB，不属于 npm 包：Studio 应用、1,380 个
+工程模板、设计系统、组件库、品牌套件、文档和示例成片。它的
+`scripts/fetch-openmotion.mjs` 一条命令把整棵树拉下来（默认落在 `~/.dsh/motion/openmotion-main`）。
+
 ## 被强制的，不是建议
 
 - **阅读时间**：每场景 `0.5s + 0.3s × 字数`，装不下就拒绝出 plan。
@@ -62,12 +71,16 @@ recipe 牌是起手式。
 ## 目录结构
 
 ```
-cordis.patch.yml                   预设声明（由 standard 生成，行级对齐）
-skills/motion-mode/SKILL.md        七阶段流程
-skills/motion-mode/references/     剧本、运镜手艺、动作词表、时间契约、搭建、验收、声音
-skills/motion-mode/directions/     23 张 style 牌、96 张 recipe 牌、catalog.json、INDEX.md
-skills/motion-mode/scripts/        motion.mjs（目录 + plan 校验）、render.mjs（CDP → ffmpeg）
-skills/motion-mode/examples/       一条做完的片子
+cordis.patch.yml                      预设声明（由 standard 生成，行级对齐）
+skills/motion-mode/SKILL.md           七阶段流程
+skills/motion-mode/references/        剧本、运镜手艺、动作词表、时间契约、搭建、验收、声音
+skills/motion-mode/directions/        23 张 style 牌、96 张 recipe 牌、catalog.json、INDEX.md
+skills/motion-mode/scripts/           motion.mjs（目录 + plan 校验）、render.mjs（CDP → ffmpeg）
+skills/motion-mode/examples/          一条做完的片子
+skills/motion-library/cards/          104 张 OpenMotion 创意方向卡（原样）
+skills/motion-library/scripts/        library.mjs —— list / grep / show
+skills/openmotion-vendor/scripts/     fetch-openmotion.mjs —— 拉完整上游
+licenses/Apache-2.0.txt               上游许可证原文
 ```
 
 ## 出处与许可

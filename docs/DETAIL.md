@@ -13,6 +13,8 @@ one extra skill (`motion-mode`) becomes discoverable.
 | **A checker** | `skills/motion-mode/scripts/motion.mjs check` refuses copy that cannot be read in its scene, scenes off the beat grid, colours that are not on the card, and films outside 6–60 s |
 | **A renderer** | `skills/motion-mode/scripts/render.mjs` drives a headless Chrome over the DevTools protocol, calls `seek(t)` once per frame, and pipes the sequence through `ffmpeg` — no dependencies, no bundler, no daemon |
 | **Review evidence** | every render writes `film.mp4`, `poster.jpg` (the last frame) and `contact.jpg` (a 4×3 sheet of the whole film), so the agent can look at what it made |
+| **104 library cards** | OpenMotion's own creative-direction cards, shipped verbatim under `skills/motion-library/` and searched with `scripts/library.mjs` — a worked-out Look / Motion / Type table whenever the catalogue is too abstract |
+| **The rest of OpenMotion, on demand** | `skills/openmotion-vendor/scripts/fetch-openmotion.mjs` pulls the full 267 MB checkout (Studio, 1,380 templates, design systems, components, brand kits, docs, examples) into `~/.dsh/motion/openmotion-main` |
 
 ## The seven stages
 
@@ -63,6 +65,11 @@ skills/motion-mode/references/    script, craft, phrases, timing contract, build
 skills/motion-mode/directions/    23 style cards, 96 recipe cards, catalog.json, INDEX.md
 skills/motion-mode/scripts/       motion.mjs (catalogue + plan checker), render.mjs (CDP → ffmpeg)
 skills/motion-mode/examples/      one finished film: plan, composition, render
+skills/motion-library/cards/      104 OpenMotion cards, one directory each (card.md +
+                                  references/scripts), plus catalog.json
+skills/motion-library/scripts/    library.mjs — list / grep / show a card
+skills/openmotion-vendor/         the parts that don't ship, and how to fetch them
+licenses/Apache-2.0.txt           upstream licence for the library cards
 ```
 
 ## Provenance

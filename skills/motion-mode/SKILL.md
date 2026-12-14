@@ -1,7 +1,19 @@
 ---
 name: motion-mode
-description: Direct a short film — choose one of 119 motion directions, write it as a plan in scenes and beats, build it as a deterministic HTML composition, render it to MP4 with the bundled renderer, then watch the frames and fix what they show. Use when the deliverable is a video or a moving piece: launch teaser, feature explainer, kinetic type, title sequence, social clip, data animation, animated version of a page or poster.
-whenToUse: The user asks for a video, clip, film, teaser, intro, explainer, title sequence, kinetic typography, or an animated version of an existing page/poster; or says "make it move", "animate this", "turn this into a video". Also when a still design is meant to be posted as video on Douyin/Bilibili/YouTube/X. Not for static posters (that is a design pass), slide decks, or hover micro-interactions inside a web page.
+description: >-
+  Direct a short film — choose one of 119 motion directions, write it as a plan
+  in scenes and beats, build it as a deterministic HTML composition, render it
+  to MP4 with the bundled renderer, then watch the frames and fix what they
+  show. Use when the deliverable is a video or a moving piece: launch teaser,
+  feature explainer, kinetic type, title sequence, social clip, data animation,
+  animated version of a page or poster.
+whenToUse: >-
+  The user asks for a video, clip, film, teaser, intro, explainer, title
+  sequence, kinetic typography, or an animated version of an existing
+  page/poster; or says "make it move", "animate this", "turn this into a video".
+  Also when a still design is meant to be posted as video on
+  Douyin/Bilibili/YouTube/X. Not for static posters (that is a design pass),
+  slide decks, or hover micro-interactions inside a web page.
 ---
 
 # Motion mode
@@ -19,13 +31,33 @@ that earns the second, and an end card that tells the viewer what to do. You
 cannot tell which one you made without looking at frames — which is why stage 5
 is not optional.
 
+## Three skills, one pass
+
+This pass is served by three skills; load the other two only when they earn
+their place.
+
+- **motion-mode** (this one) — the process: direction → plan → composition →
+  render → look → fix.
+- **motion-library** — 104 OpenMotion creative-direction cards, one per look
+  (bubble field, paper stop motion, liquid glass logo, editorial poster, …).
+  Load it when the brief names a concrete style, when the catalogue direction
+  feels too loose, or when you want a worked-out Look/Motion table to translate
+  into tokens and beats. Its own `scripts/library.mjs` lists, greps and prints
+  the cards (`list`, `grep "<word>"`, `show <id>`).
+- **openmotion-vendor** — upstream OpenMotion itself: the Studio app, 1,380
+  project templates, design systems, component library, brand kits, docs,
+  example films. Its own `scripts/fetch-openmotion.mjs` pulls the checkout once
+  (default `~/.dsh/motion/openmotion-main`); read from there. Load it only when
+  the user asks to run or see upstream itself, or when a card's assets are
+  missing from the package.
+
 ## What "done" means
 
 A film is done when all six hold:
 
-1. It has **one** direction, taken from the catalogue, a user-supplied brand, or
-   your own reading of the brief — never from a question you punted back to the
-   user. You can name it in one sentence.
+1. It has **one** direction, taken from the catalogue, a `motion-library` card, a
+   user-supplied brand, or your own reading of the brief — never from a question
+   you punted back to the user. You can name it in one sentence.
 2. `node scripts/motion.mjs check plan.json` prints `ok`. The timings, word
    counts, colours and scene rules are inside their limits, checked by a
    program rather than by your optimism.
