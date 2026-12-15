@@ -31,6 +31,11 @@ node skills/motion-mode/scripts/motion.mjs init film --direction swiss
 node skills/motion-mode/scripts/motion.mjs check film/plan.json
 node skills/motion-mode/scripts/render.mjs film/index.html --stills 1.5,4.2,7.5
 node skills/motion-mode/scripts/render.mjs film/index.html --out film/out
+
+# 不想自己写？直接拍官方牌库里做好的 4 个模板
+node skills/motion-mode/scripts/render-template.mjs --id product-promo --out film.mp4
+node skills/motion-library/scripts/library.mjs templates     # 4 个可播模板
+node skills/motion-library/scripts/library.mjs studies --limit 12   # 287 个作者侧 motion study
 ```
 
 `skills/motion-mode/examples/` 里有一条做完的片子：plan、合成、渲染结果。
@@ -45,14 +50,23 @@ node skills/motion-mode/scripts/render.mjs film/index.html --out film/out
 `skills/motion-mode/directions/INDEX.md` 是两类牌的一页索引。style 牌是绑定的（只用它的色板），
 recipe 牌是起手式。
 
-在这个目录之上还有 **`motion-library`**：OpenMotion 自己的 104 张创意方向卡
-（气泡场、纸偶定格、液态玻璃标志、编辑式海报、多机位剪辑……），原样带进包里当数据用，
-在那个 skill 目录下 `node scripts/library.mjs list | grep | show` 查。目录里的牌太抽象时，
-它给的是现成的 Look / Motion / Type 表，翻译成 token 和节拍就能用。
+在这个目录之上还有 **`motion-library`**：OpenMotion 作者侧的东西**已经整块带进包里**，放在
+`corpus/openmotion/`（9,117 个文件、94 MB，原样未改）：
 
-**`openmotion-vendor`** 装的是上游剩下的部分——267 MB，不属于 npm 包：Studio 应用、1,380 个
-工程模板、设计系统、组件库、品牌套件、文档和示例成片。它的
-`scripts/fetch-openmotion.mjs` 一条命令把整棵树拉下来（默认落在 `~/.dsh/motion/openmotion-main`）。
+| 拿到什么 | 数量 | 怎么用 |
+|---|---|---|
+| 创意方向卡 `cards/` | 104 | `library.mjs list / grep / show`——现成的 Look / Motion / Type 表 |
+| motion study `library/templates/catalog/` | **287** | `library.mjs studies <词>` 找，`study <id>` 看：`style.json` 色板字体、`timeline.json` 推出来的分段、`motion.md` 作者的运镜笔记、`preview.html` 可以直接在浏览器里放 |
+| 可播模板 `template-library/` | **4** | product-promo / nyt-graph / decision-tree / openmotion-welcome，`render-template.mjs --id <id>` 直接出 MP4 |
+| 设计系统 / 组件 / 品牌套件 / 示例 | 1,446 + 372 + 54 + 40 文件 | 当色板、字体栈、素材来源；`library.mjs corpus` 看清单 |
+
+study 里的 `preview.html` 是别人的成片截图板，不搬家、不声明是原创——它是「这段动效长什么样」的
+证据，翻译成你自己的 token 和节拍再动手。视频/音频/3D 这类重媒体不进包，清单在
+`corpus/openmotion/MANIFEST.json`。
+
+**`openmotion-vendor`** 装的是**不进包**的那部分：Studio 应用、1,380 个工程模板的 gallery、web 与
+docs、以及上面剥掉的重媒体（合计约 173 MB）。它的 `scripts/fetch-openmotion.mjs` 一条命令拉整棵树
+（默认 `~/.dsh/motion/openmotion-main`），`tools/vendor-corpus.mjs` 再从那棵树重建 `corpus/`。
 
 ## 被强制的，不是建议
 

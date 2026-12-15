@@ -11,10 +11,10 @@ one extra skill (`motion-mode`) becomes discoverable.
 | **119 directions** | 23 `style` cards (a look: palette, type stack, five layout rules, signature motion) and 96 `recipe` cards (a film's job: look table, motion beats in ms, inputs, avoid list, review lines) |
 | **A plan contract** | `plan.json` — direction, canvas, beat, colours, scenes with `seconds / headline / body / move`, validated by a program, not by vibes |
 | **A checker** | `skills/motion-mode/scripts/motion.mjs check` refuses copy that cannot be read in its scene, scenes off the beat grid, colours that are not on the card, and films outside 6–60 s |
-| **A renderer** | `skills/motion-mode/scripts/render.mjs` drives a headless Chrome over the DevTools protocol, calls `seek(t)` once per frame, and pipes the sequence through `ffmpeg` — no dependencies, no bundler, no daemon |
+| **Two renderers** | `skills/motion-mode/scripts/render.mjs` films your own composition; `render-template.mjs` mounts one of OpenMotion's four authored HyperFrames templates (lazy `data-composition-src` scenes, gsap timelines in `window.__timelines`, `paused: true`), seeks them frame by frame and pipes the sequence through `ffmpeg` — no dependencies, no bundler, no daemon |
 | **Review evidence** | every render writes `film.mp4`, `poster.jpg` (the last frame) and `contact.jpg` (a 4×3 sheet of the whole film), so the agent can look at what it made |
-| **104 library cards** | OpenMotion's own creative-direction cards, shipped verbatim under `skills/motion-library/` and searched with `scripts/library.mjs` — a worked-out Look / Motion / Type table whenever the catalogue is too abstract |
-| **The rest of OpenMotion, on demand** | `skills/openmotion-vendor/scripts/fetch-openmotion.mjs` pulls the full 267 MB checkout (Studio, 1,380 templates, design systems, components, brand kits, docs, examples) into `~/.dsh/motion/openmotion-main` |
+| **The authors' corpus, offline** | `corpus/openmotion/` ships 9,117 files / 94 MB verbatim: 104 creative-direction cards, **287 authored motion studies** (style.json tokens, inferred timeline, motion.md notes, preview boards), **4 runnable HyperFrames templates**, 1,446 design files, 372 design-skill docs, components, brand kits and examples — browsed with `skills/motion-library/scripts/library.mjs` (`list`, `study`, `templates`, `corpus`) |
+| **The rest of OpenMotion, on demand** | `skills/openmotion-vendor/scripts/fetch-openmotion.mjs` pulls the parts that stay out of the package (Studio app, gallery of 1,380 templates, web/docs, the heavy media the corpus strips) into `~/.dsh/motion/openmotion-main`; `tools/vendor-corpus.mjs` rebuilds the corpus from such a checkout |
 
 ## The seven stages
 
@@ -63,19 +63,32 @@ cordis.patch.yml                  one @deepseek-ai/dsh-agent-preset declaration
 skills/motion-mode/SKILL.md       the workflow
 skills/motion-mode/references/    script, craft, phrases, timing contract, build, review, sound
 skills/motion-mode/directions/    23 style cards, 96 recipe cards, catalog.json, INDEX.md
-skills/motion-mode/scripts/       motion.mjs (catalogue + plan checker), render.mjs (CDP → ffmpeg)
+skills/motion-mode/scripts/       motion.mjs (catalogue + plan checker), render.mjs (CDP → ffmpeg),
+                                  render-template.mjs (official templates → MP4)
 skills/motion-mode/examples/      one finished film: plan, composition, render
 skills/motion-library/cards/      104 OpenMotion cards, one directory each (card.md +
                                   references/scripts), plus catalog.json
-skills/motion-library/scripts/    library.mjs — list / grep / show a card
+skills/motion-library/scripts/    library.mjs — cards, studies, runnable templates, corpus inventory
 skills/openmotion-vendor/         the parts that don't ship, and how to fetch them
+corpus/openmotion/                9,117 upstream files (cards, studies, templates, design,
+                                  skills, components, brand kits, examples) + catalog.json,
+                                  templates.json, MANIFEST.json
+tools/                            vendor-corpus.mjs, import-library.mjs, push-via-api.mjs,
+                                  check-skills.mjs
 licenses/Apache-2.0.txt           upstream licence for the library cards
+licenses/openmotion/               per-directory NOTICE / licence files that ship with the
+                                  vendored trees
 ```
 
 ## Provenance
 
 Direction cards are derived from **OpenMotion** (Apache-2.0,
 <https://github.com/nexu-io/openmotion>): its style library, its recipe library
-and its director notes. The two scripts, the plan schema, the timing contract
-and the review checklist are rewritten for this preset. Details in
-[ATTRIBUTION.md](../ATTRIBUTION.md).
+and its director notes. `corpus/openmotion/` vendors 9,117 of its files
+verbatim (the studies, runnable templates, design systems, components, brand
+kits, skill docs and examples), minus the video/audio/3D payloads listed in
+`corpus/openmotion/MANIFEST.json`. Individual notices travel with the
+subtrees in `licenses/openmotion/`; third-party art in the brand kits and
+examples stays the property of its owners. The scripts, the plan schema, the
+timing contract and the review checklist are rewritten for this preset.
+Details in [ATTRIBUTION.md](../ATTRIBUTION.md).

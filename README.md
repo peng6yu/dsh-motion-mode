@@ -57,6 +57,14 @@ node skills/motion-mode/scripts/motion.mjs check film/plan.json
 # stills while iterating, then the film
 node skills/motion-mode/scripts/render.mjs film/index.html --stills 1.5,4.2,7.5
 node skills/motion-mode/scripts/render.mjs film/index.html --out film/out
+
+# or film one of OpenMotion's own playable templates
+node skills/motion-mode/scripts/render-template.mjs --id product-promo --out film/promo.mp4
+
+# and browse the vendored official corpus
+node skills/motion-library/scripts/library.mjs corpus
+node skills/motion-library/scripts/library.mjs studies "editorial"
+node skills/motion-library/scripts/library.mjs study motion-0053d84c
 ```
 
 A finished example (plan, composition, render) lives in
@@ -80,10 +88,25 @@ editorial poster, multicam edit, …), shipped verbatim as data and searched wit
 card is where the catalogue is too abstract — it carries a worked-out
 Look / Motion / Type table to translate into tokens and beats.
 
-**`openmotion-vendor`** covers the rest of upstream, which is 267 MB and does not
-belong in a package: the Studio app, 1,380 project templates, design systems,
-component library, brand kits, docs and example films. Its
-`scripts/fetch-openmotion.mjs` pulls the checkout in one command
+## The official corpus, offline
+
+`corpus/openmotion/` is OpenMotion itself, vendored (94 MB, 9,117 files) so the
+agent never needs the network to work in OpenMotion's own language:
+
+| what | count | what it gives you |
+|---|---|---|
+| creative-direction cards | 104 | a worked-out Look / Motion / Type table per look |
+| motion studies | 287 | style boards: `style.json` tokens, inferred timeline, narrative stages, `motion.md` authoring notes |
+| playable templates | 4 | real HyperFrames films — paused gsap timelines, scenes fetched from `data-composition-src` — that `render-template.mjs` drives straight to MP4 |
+| design, components, brand kits, examples, skills | — | design systems, title-reveal components, brand catalogues, finished films, and the writing methodology behind the cards |
+
+The studies are reference, not runnable films: take their tokens into
+`plan.json`. The templates are runnable: edit their copy and re-render.
+
+**`openmotion-vendor`** covers what a package cannot hold — the Studio app, the
+1,380-project gallery, and the videos, large stills and fonts the studies
+reference (the other ~173 MB of a 267 MB checkout). Its
+`scripts/fetch-openmotion.mjs` pulls that in one command
 (default `~/.dsh/motion/openmotion-main`).
 
 ## What is enforced, not suggested
@@ -113,12 +136,18 @@ skills/motion-mode/SKILL.md          the seven stages
 skills/motion-mode/references/       action-script, motion-craft, motion-phrases,
                                      timing-contract, build, review, sound-narrative
 skills/motion-mode/directions/       23 style cards, 96 recipe cards, catalog.json, INDEX.md
-skills/motion-mode/scripts/          motion.mjs, render.mjs
+skills/motion-mode/scripts/          motion.mjs, render.mjs, render-template.mjs
 skills/motion-mode/examples/         a finished film
 skills/motion-library/cards/         104 OpenMotion creative-direction cards (verbatim)
-skills/motion-library/scripts/       library.mjs — list / grep / show
+skills/motion-library/scripts/       library.mjs — cards, studies, templates, corpus
+corpus/openmotion/                   287 studies, 4 playable templates, design,
+                                     components, brand kits, examples (94 MB)
+corpus/openmotion/catalog.json       the study index (id, name, canvas, duration)
+tools/                               vendor-corpus, import-library, check-skills,
+                                     push-via-api
 skills/openmotion-vendor/scripts/    fetch-openmotion.mjs — pull the full upstream tree
 licenses/Apache-2.0.txt              the upstream licence, verbatim
+licenses/openmotion/                 per-directory NOTICE files, verbatim
 ```
 
 ## Provenance and licence
