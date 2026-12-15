@@ -1,36 +1,66 @@
 {
   "upstream": "https://github.com/nexu-io/openmotion",
-  "copiedDirs": [
-    "library/templates/catalog",
-    "library/design",
-    "library/design-systems",
-    "library/components",
-    "library/brand-kits",
-    "library/skills",
+  "copiedEntries": [
+    ".agents",
+    ".codex-plugin",
+    ".dockerignore",
+    ".env.development",
+    ".gitattributes",
+    ".github",
+    ".gitignore",
+    ".lfsconfig",
+    ".mcp.json",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "CLAUDE.md",
+    "CONTRIBUTING.md",
+    "CONTRIBUTING.zh-CN.md",
+    "LICENSE",
+    "README.REVERSE-ENGINEERING.md",
+    "README.md",
+    "README.zh-CN.md",
+    "deploy",
+    "design-projects.ts",
+    "desktop",
+    "docs",
+    "drizzle.config.ts",
+    "examples",
+    "gateway",
+    "hyperframes.ts",
+    "install.md",
+    "install.sh",
+    "integrations",
+    "library",
+    "marketplace.example.json",
+    "mcp-ui",
+    "openapi",
+    "package-lock.json",
+    "package.json",
+    "packages",
+    "prism-templates.ts",
+    "repository-media.json",
+    "review-comments.ts",
+    "scripts",
+    "server.ts",
+    "shared",
+    "skills",
+    "src",
+    "studio",
+    "template-catalog.ts",
     "template-library",
-    "examples"
+    "template-library.ts",
+    "templates",
+    "tests",
+    "tracking",
+    "tsconfig.backend.json",
+    "tsconfig.cloud.json",
+    "web",
+    "workers"
   ],
-  "files": 9117,
-  "bytes": 98916735,
-  "skippedMedia": {
-    ".m4a": {
-      "files": 12,
-      "bytes": 881890
-    },
-    ".wav": {
-      "files": 2,
-      "bytes": 1392088
-    },
-    ".hdr": {
-      "files": 1,
-      "bytes": 1632708
-    },
-    ".mp4": {
-      "files": 40,
-      "bytes": 5265
-    }
-  },
+  "files": 15647,
+  "bytes": 243669624,
+  "skippedMedia": {},
   "studies": 287,
   "runnableTemplates": 4,
-  "generated": "2026-12-15T01:42:34.013Z"
+  "generated": "2026-12-15T05:13:02.605Z"
 }

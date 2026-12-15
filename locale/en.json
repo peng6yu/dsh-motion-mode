@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Motion Mode",
-    "description": "Adds a Motion mode to the composer's agent-preset picker: Standard mode plus a film pass — the agent resolves one of 119 motion directions itself (it will not make you choose), plans the film in scenes and beats and has the plan machine-checked before anything is built, composes a deterministic HTML film, renders it to MP4 with the bundled renderer, then watches the frames and fixes what they show.",
+    "description": "Adds a Motion mode to the composer's agent-preset picker: PTC mode plus a film pass — the agent resolves one of 119 motion directions itself (it will not make you choose), plans the film in scenes and beats and has the plan machine-checked before anything is built, composes a deterministic HTML film, renders it to MP4 with the bundled renderer, then watches the frames and fixes what they show.",
     "detail": "docs/DETAIL.md"
   }
 }

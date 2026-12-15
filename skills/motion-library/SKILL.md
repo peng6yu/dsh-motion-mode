@@ -29,8 +29,9 @@ your per-scene beats.
 
 ## The official corpus
 
-`corpus/openmotion/` is upstream OpenMotion itself, vendored offline (94 MB,
-9,117 files) so a film never needs a network round trip:
+`corpus/openmotion/` is upstream OpenMotion itself, mirrored offline (232 MB,
+15,647 files — the whole checkout minus `.git`/`node_modules`) so a film never
+needs a network round trip:
 
 | what | where | how many | what it is for |
 | --- | --- | --- | --- |
@@ -38,6 +39,7 @@ your per-scene beats.
 | studies | `corpus/openmotion/library/templates/catalog/` | 287 | authored motion studies: `style.json` tokens, inferred timeline, `motion.md` notes, a style board at `source/preview.html` |
 | runnable templates | `corpus/openmotion/template-library/` | 4 | playable HyperFrames films (`product-promo`, `nyt-graph`, `decision-tree`, `openmotion-welcome`) |
 | design + craft | `corpus/openmotion/library/design/` | — | design systems, scenarios, craft notes |
+| studio + gallery + docs | `corpus/openmotion/studio/`, `templates/`, `web/`, `docs/` | — | upstream's own product, 1,380-template gallery and documentation |
 | components | `corpus/openmotion/library/components/` | — | title reveals, showcases, a registry |
 | brand kits | `corpus/openmotion/library/brand-kits/` | — | brand catalogues and assets |
 | examples + skills | `corpus/openmotion/examples/`, `library/skills/` | — | finished films to read, and the writing methodology behind the cards |

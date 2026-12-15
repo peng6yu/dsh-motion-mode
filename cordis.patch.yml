@@ -1,18 +1,19 @@
-# Motion-mode agent preset. Row structure follows DSH's own `standard` preset;
+# Motion-mode agent preset. Row structure follows DSH's own `ptc` preset;
 # the motion catalogue behind it derives from OpenMotion (Apache-2.0).
 #
 # One `@deepseek-ai/dsh-agent-preset` declaration. The preset registry mounts it
 # alongside the shipped `standard` / `ptc` / `minimal` / `cordis` ones, so Motion
 # mode appears in the preset picker and nothing changes for other modes.
 #
-# INHERITANCE. This preset is STANDARD mode plus the motion workflow: every row
-# of the shipped `standard` preset is reproduced here, unchanged, and only three
-# things differ — the persona (a motion agent rather than a coding agent), the
-# skill directories (motion-mode is added beside the built-in dsh-doc), and the
+# INHERITANCE. This preset is PTC mode plus the motion workflow: every row of the
+# shipped `ptc` preset is reproduced here, unchanged, and only three things
+# differ — the persona (a motion agent rather than a coding agent), the skill
+# directories (motion-mode is added beside the built-in dsh-doc), and the
 # preset's own identity fields. Keep that contract when editing: a row that
-# exists in standard must exist here too, or Motion mode silently loses a
-# capability its users expect from every other mode. Regenerate rather than
-# hand-edit: .om-src/build-patch.py copies every standard row verbatim.
+# exists in ptc must exist here too, or Motion mode silently loses a capability
+# its users expect from every other mode. `tool-registry-ptc` (not
+# `tool-cordis`) and the disabled `workflow-ptc` / `tool-workflow` pair are part
+# of that base and must stay put.
 #
 # The skill is registered INSIDE the preset (not at bundle level) on purpose:
 # `motion-mode` ships 119 direction cards and two renderer scripts, and should
@@ -23,7 +24,7 @@
       config:
         id: motion
         name: Motion
-        description: Standard mode plus motion direction — choose one of 119 film directions, plan it in seconds and beats, build a deterministic HTML composition, render it to MP4, then watch the frames and fix what they show.
+        description: PTC mode plus motion direction — choose one of 119 film directions (or film one of OpenMotion's 4 runnable templates / 287 studies), plan it in seconds and beats, build a deterministic HTML composition, render it to MP4, then watch the frames and fix what they show.
         # After the five shipped presets (standard 1, chat 2, ptc 3, minimal 4,
         # cordis 5) so Motion sits at the end of the picker, not in the middle.
         order: 6
@@ -149,10 +150,12 @@
                   toolName: subagent_fork
               - id: workflow-ptc
                 name: '@deepseek-ai/dsh-workflow-ptc'
+                disabled: true
                 config:
                   provider: spawn
               - id: tool-workflow
                 name: '@deepseek-ai/dsh-tool-workflow'
+                disabled: true
           - id: tool-ask-user
             name: '@deepseek-ai/dsh-tool-ask-user'
           - id: tool-todo
@@ -164,8 +167,8 @@
             config:
               fetch: true
               searchTimeoutMs: 60000
-          - id: tool-cordis
-            name: '@deepseek-ai/dsh-tool-cordis'
+          - id: tool-registry-ptc
+            name: '@deepseek-ai/dsh-tool-registry-ptc'
           - id: present
             name: '@deepseek-ai/dsh-tool-present'
           - id: tool-document

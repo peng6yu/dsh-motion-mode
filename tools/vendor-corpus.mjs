@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * Vendor OpenMotion's motion corpus into `corpus/openmotion/`.
+ * Vendor the WHOLE OpenMotion tree into `corpus/openmotion/`.
  *
- * The upstream tree (nexu-io/openmotion) is 267 MB, most of it video and
- * images. What an agent actually needs offline is the *authored* part: the
- * 287 motion studies, the runnable template library, the component and brand
- * kits, the design craft notes and the writing skills. This copies those and
- * leaves the heavy media to `skills/openmotion-vendor/scripts/fetch-openmotion.mjs`.
+ * Everything the upstream repo ships — motion studies, the runnable template
+ * library, the Studio app, the 1,380-template gallery, design systems,
+ * components, brand kits, skill docs, docs, web, examples and every media
+ * file — is mirrored here so the plugin needs no network at all. Only `.git`
+ * and `node_modules` are skipped.
  *
  *   node tools/vendor-corpus.mjs --from /tmp/omx/openmotion-main
  *   node tools/vendor-corpus.mjs --from … --force
@@ -24,18 +24,13 @@ const from = path.resolve(arg('--from', process.env.OPENMOTION_SRC || path.join(
 const dest = path.join(root, 'corpus', 'openmotion');
 const force = argv.includes('--force');
 
-const DIRS = [
-  'library/templates/catalog',
-  'library/design',
-  'library/design-systems',
-  'library/components',
-  'library/brand-kits',
-  'library/skills',
-  'template-library',
-  'examples',
-];
+// Every top-level entry upstream ships, minus VCS/install litter.
+const SKIP_TOP = new Set(['.git', 'node_modules']);
+const SKIP_EXT = new Set();
 
-const SKIP_EXT = new Set(['.mp4', '.webm', '.mov', '.m4a', '.wav', '.mp3', '.glb', '.hdr', '.exr', '.zip', '.tgz', '.gz', '.psd', '.sketch', '.fig']);
+function topEntries() {
+  return fs.readdirSync(from).filter((name) => !SKIP_TOP.has(name));
+}
 
 if (!fs.existsSync(from)) {
   console.error(`no OpenMotion checkout at ${from}`);
@@ -58,7 +53,7 @@ const skip = (ext, bytes) => {
 function copyDir(rel) {
   const src = path.join(from, rel);
   if (!fs.existsSync(src)) {
-    console.warn(`  missing upstream dir: ${rel}`);
+    console.warn(`  missing upstream entry: ${rel}`);
     return;
   }
   fs.cpSync(src, path.join(dest, rel), {
@@ -81,7 +76,8 @@ function copyDir(rel) {
 }
 
 console.log(`vendoring ${from}\n        → ${path.relative(root, dest)}`);
-for (const d of DIRS) copyDir(d);
+const entries = topEntries();
+for (const e of entries) copyDir(e);
 
 // One index over the 287 studies so `library.mjs templates` needs no parsing.
 const catalogDir = path.join(dest, 'library/templates/catalog');
@@ -139,7 +135,7 @@ fs.writeFileSync(path.join(dest, 'templates.json'), JSON.stringify({ source: 'ne
 
 const manifest = {
   upstream: 'https://github.com/nexu-io/openmotion',
-  copiedDirs: DIRS,
+  copiedEntries: entries,
   files: stats.files,
   bytes: stats.bytes,
   skippedMedia: stats.skipped,

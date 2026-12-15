@@ -1,6 +1,6 @@
 # dsh-motion-mode
 
-A **motion-direction agent preset** for DeepSeek Harness. It is Standard mode
+A **motion-direction agent preset** for DeepSeek Harness. It is PTC mode
 plus a film pass: pick one of 119 motion directions, plan the film in scenes and
 beats, build it as a deterministic HTML composition, render it to MP4 with the
 bundled renderer, then read the frames and fix what they show.
@@ -90,7 +90,7 @@ Look / Motion / Type table to translate into tokens and beats.
 
 ## The official corpus, offline
 
-`corpus/openmotion/` is OpenMotion itself, vendored (94 MB, 9,117 files) so the
+`corpus/openmotion/` is OpenMotion itself, mirrored whole (232 MB, 15,647 files — the whole checkout minus `.git` and `node_modules`) so the
 agent never needs the network to work in OpenMotion's own language:
 
 | what | count | what it gives you |
@@ -99,15 +99,16 @@ agent never needs the network to work in OpenMotion's own language:
 | motion studies | 287 | style boards: `style.json` tokens, inferred timeline, narrative stages, `motion.md` authoring notes |
 | playable templates | 4 | real HyperFrames films — paused gsap timelines, scenes fetched from `data-composition-src` — that `render-template.mjs` drives straight to MP4 |
 | design, components, brand kits, examples, skills | — | design systems, title-reveal components, brand catalogues, finished films, and the writing methodology behind the cards |
+| the Studio, the 1,380-project gallery, web, docs | 51 MB | upstream's own product source, browser demo and documentation, for reference |
 
 The studies are reference, not runnable films: take their tokens into
 `plan.json`. The templates are runnable: edit their copy and re-render.
 
-**`openmotion-vendor`** covers what a package cannot hold — the Studio app, the
-1,380-project gallery, and the videos, large stills and fonts the studies
-reference (the other ~173 MB of a 267 MB checkout). Its
-`scripts/fetch-openmotion.mjs` pulls that in one command
-(default `~/.dsh/motion/openmotion-main`).
+**`openmotion-vendor`** is now a re-sync tool, not a missing piece: the whole
+checkout is in the package. Use `scripts/fetch-openmotion.mjs` to pull a fresh
+upstream tree (default `~/.dsh/motion/openmotion-main`) and
+`tools/vendor-corpus.mjs` to rebuild `corpus/` from it once OpenMotion ships new
+material.
 
 ## What is enforced, not suggested
 
@@ -140,12 +141,12 @@ skills/motion-mode/scripts/          motion.mjs, render.mjs, render-template.mjs
 skills/motion-mode/examples/         a finished film
 skills/motion-library/cards/         104 OpenMotion creative-direction cards (verbatim)
 skills/motion-library/scripts/       library.mjs — cards, studies, templates, corpus
-corpus/openmotion/                   287 studies, 4 playable templates, design,
-                                     components, brand kits, examples (94 MB)
+corpus/openmotion/                   the whole upstream tree: 287 studies, 4 playable
+                                     templates, Studio, gallery, media, docs (232 MB)
 corpus/openmotion/catalog.json       the study index (id, name, canvas, duration)
 tools/                               vendor-corpus, import-library, check-skills,
                                      push-via-api
-skills/openmotion-vendor/scripts/    fetch-openmotion.mjs — pull the full upstream tree
+skills/openmotion-vendor/scripts/    fetch-openmotion.mjs — pull a fresh upstream tree
 licenses/Apache-2.0.txt              the upstream licence, verbatim
 licenses/openmotion/                 per-directory NOTICE files, verbatim
 ```

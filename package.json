@@ -1,7 +1,7 @@
 {
   "name": "dsh-motion-mode",
-  "version": "0.2.0",
-  "description": "A motion-pass agent preset for DeepSeek Harness — 119 built-in directions plus OpenMotion's own corpus offline (104 cards, 287 studies, 4 runnable templates), a plan a checker refuses until it is readable, and a dependency-free HTML-to-MP4 renderer.",
+  "version": "0.3.0",
+  "description": "A motion-pass agent preset for DeepSeek Harness — 119 built-in directions plus OpenMotion's own corpus offline — the entire upstream tree (104 cards, 287 studies, 4 runnable templates, Studio, 1,380-template gallery, all media), a plan a checker refuses until it is readable, and a dependency-free HTML-to-MP4 renderer.",
   "keywords": [
     "dsh-plugin",
     "deepseek-harness",

@@ -1,6 +1,6 @@
 # dsh-motion-mode · 动效模式
 
-DeepSeek Harness 的**动效方向** agent 预设：标准模式 + 一段成片流程——从 119 个动效方向里挑一个，
+DeepSeek Harness 的**动效方向** agent 预设：PTC 模式 + 一段成片流程——从 119 个动效方向里挑一个，
 把片子写成按场景与节拍计的 `plan.json`，做成「时间是唯一输入」的 HTML 合成，用内置渲染器导出 MP4，
 再逐帧读联系表与关键帧、当场修掉看到的问题。
 
@@ -51,7 +51,7 @@ node skills/motion-library/scripts/library.mjs studies --limit 12   # 287 个作
 recipe 牌是起手式。
 
 在这个目录之上还有 **`motion-library`**：OpenMotion 作者侧的东西**已经整块带进包里**，放在
-`corpus/openmotion/`（9,117 个文件、94 MB，原样未改）：
+`corpus/openmotion/`（**整棵上游仓库**：15,647 个文件、232 MB，只去掉 `.git` 和 `node_modules`，原样未改）：
 
 | 拿到什么 | 数量 | 怎么用 |
 |---|---|---|
@@ -59,14 +59,14 @@ recipe 牌是起手式。
 | motion study `library/templates/catalog/` | **287** | `library.mjs studies <词>` 找，`study <id>` 看：`style.json` 色板字体、`timeline.json` 推出来的分段、`motion.md` 作者的运镜笔记、`preview.html` 可以直接在浏览器里放 |
 | 可播模板 `template-library/` | **4** | product-promo / nyt-graph / decision-tree / openmotion-welcome，`render-template.mjs --id <id>` 直接出 MP4 |
 | 设计系统 / 组件 / 品牌套件 / 示例 | 1,446 + 372 + 54 + 40 文件 | 当色板、字体栈、素材来源；`library.mjs corpus` 看清单 |
+| Studio / gallery / web / docs | 51 MB | 上游自己的产品源码、1,380 个模板的 gallery、浏览器 demo 与文档 |
 
 study 里的 `preview.html` 是别人的成片截图板，不搬家、不声明是原创——它是「这段动效长什么样」的
-证据，翻译成你自己的 token 和节拍再动手。视频/音频/3D 这类重媒体不进包，清单在
-`corpus/openmotion/MANIFEST.json`。
+证据，翻译成你自己的 token 和节拍再动手。媒体文件（视频、音频、3D、字体）也全在包里。
 
-**`openmotion-vendor`** 装的是**不进包**的那部分：Studio 应用、1,380 个工程模板的 gallery、web 与
-docs、以及上面剥掉的重媒体（合计约 173 MB）。它的 `scripts/fetch-openmotion.mjs` 一条命令拉整棵树
-（默认 `~/.dsh/motion/openmotion-main`），`tools/vendor-corpus.mjs` 再从那棵树重建 `corpus/`。
+**`openmotion-vendor`** 现在是「重新同步」工具，不再是缺口：整棵树都已经在包里。用它的
+`scripts/fetch-openmotion.mjs` 拉一份最新上游（默认 `~/.dsh/motion/openmotion-main`），再用
+`tools/vendor-corpus.mjs` 从那份树重建 `corpus/`——OpenMotion 上游出了新材料时走这条。
 
 ## 被强制的，不是建议
 

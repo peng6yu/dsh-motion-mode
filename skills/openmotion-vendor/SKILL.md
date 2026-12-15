@@ -1,17 +1,19 @@
 ---
 name: openmotion-vendor
-description: The rest of OpenMotion — its Studio app, 1,380 project templates, design systems, component library, brand kits, docs and example films — fetched on demand rather than shipped in the package. Load when the user wants to see or run upstream OpenMotion itself (the Studio, a template, a design system) or when a library card points at assets the package doesn't carry.
+description: Re-syncing with upstream OpenMotion. The package now carries the entire checkout (corpus/openmotion, 232 MB), so this skill is only for pulling a fresh upstream tree and rebuilding the corpus when OpenMotion ships new material. Load when the corpus needs updating, or when the user wants to run upstream OpenMotion's own Studio.
 ---
 
-# OpenMotion, the parts that don't fit in a package
+# OpenMotion, re-synced
 
-Motion Mode is a re-expression of OpenMotion for DSH. The authored half already
-ships offline in `corpus/openmotion/` (94 MB): the 104 cards, the 287 motion
-studies, the 4 runnable templates, design systems, components, brand kits and
-examples — see the `motion-library` skill. What is *not* in the package is the
-product and its media: the **Next.js Studio**, the 1,380-project template
-gallery, and every video, large still and font the studies reference — the other
-~173 MB of a 267 MB checkout.
+Motion Mode is a re-expression of OpenMotion for DSH, and `corpus/openmotion/`
+now carries the **entire upstream tree** — 15,647 files, 232 MB: the 287 motion
+studies, the 4 runnable templates, the 104 cards, design systems, components,
+brand kits, examples, the **Next.js Studio**, the 1,380-project template
+gallery, web, docs and every video / still / font. Only `.git` and
+`node_modules` are left out.
+
+Nothing is "missing" any more, so this skill does one thing: refresh the copy.
+Pull a fresh checkout, then rebuild the corpus from it.
 
 Fetch that with:
 

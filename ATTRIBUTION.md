@@ -40,7 +40,8 @@ brand's name.
 `skills/motion-mode/scripts/render-template.mjs`, `tools/`, `locale/`,
 `icon.svg` and `docs/` are original work, MIT licensed — see
 [LICENSE](LICENSE). The 104 library cards under `skills/motion-library/` and
-everything under `corpus/openmotion/` are OpenMotion's Apache-2.0 material; the
+everything under `corpus/openmotion/` (the whole upstream tree: 15,647 files,
+232 MB) are OpenMotion's Apache-2.0 material; the
 upstream licence ships verbatim at
 [licenses/Apache-2.0.txt](licenses/Apache-2.0.txt), and the per-directory
 notices at [licenses/openmotion/](licenses/openmotion/). `references/` is mixed:
