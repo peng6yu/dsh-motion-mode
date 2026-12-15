@@ -25,7 +25,7 @@ is already set).
 
 ```bash
 git push -u origin main              # remote already set to github.com/peng6yu/dsh-motion-mode.git
-git tag v0.2.0 && git push origin v0.2.0
+git tag v0.3.0 && git push origin v0.3.0
 ```
 
 Then set the repository **topic** to `dsh-plugin` (Settings → Topics, or
@@ -67,10 +67,10 @@ one re-runs itself and clears on its own; no resubmission needed).
 
 ## What is already done
 
-- Published: **`dsh-motion-mode@0.2.0`** on npm — 9,655 files, 42.4 MB tarball (107.9 MB unpacked, the vendored corpus)
+- Published: **`dsh-motion-mode@0.3.0`** on npm — 16,183 files, 143.5 MB tarball (252.7 MB unpacked: the entire OpenMotion checkout)
   (104 OpenMotion cards + the corpus fetcher, 8.8 MB unpacked).
 - Repo: **https://github.com/peng6yu/dsh-motion-mode** — 530 files on `main`,
-  tag `v0.2.0`, topics `dsh-plugin dsh agent-preset deepseek-harness video`.
+  tag `v0.3.0`, topics `dsh-plugin dsh agent-preset deepseek-harness video`.
 - Market PR: **https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/23122**
   (branch `add-dsh-motion-mode` on a fork). Waiting only on the repo-age gate.
 - `ATTRIBUTION.md` covers the copied cards (Apache-2.0) separately from this
@@ -89,7 +89,7 @@ then one tree/commit/ref update, parents at the current `main`).
 ```bash
 export TOKEN="$(gh auth token)"
 node tools/push-via-api.mjs                       # commit + move refs/heads/main
-GH=… node tools/push-via-api.mjs --tag v0.2.0     # annotate the release
+GH=… node tools/push-via-api.mjs --tag v0.3.0     # annotate the release
 ```
 
 It keeps its own history on the remote (each run is one commit), so the remote
