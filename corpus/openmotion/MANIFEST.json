@@ -1,0 +1,36 @@
+{
+  "upstream": "https://github.com/nexu-io/openmotion",
+  "copiedDirs": [
+    "library/templates/catalog",
+    "library/design",
+    "library/design-systems",
+    "library/components",
+    "library/brand-kits",
+    "library/skills",
+    "template-library",
+    "examples"
+  ],
+  "files": 9117,
+  "bytes": 98916735,
+  "skippedMedia": {
+    ".m4a": {
+      "files": 12,
+      "bytes": 881890
+    },
+    ".wav": {
+      "files": 2,
+      "bytes": 1392088
+    },
+    ".hdr": {
+      "files": 1,
+      "bytes": 1632708
+    },
+    ".mp4": {
+      "files": 40,
+      "bytes": 5265
+    }
+  },
+  "studies": 287,
+  "runnableTemplates": 4,
+  "generated": "2026-12-15T01:42:34.013Z"
+}

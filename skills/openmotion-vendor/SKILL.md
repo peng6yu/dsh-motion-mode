@@ -5,11 +5,15 @@ description: The rest of OpenMotion — its Studio app, 1,380 project templates,
 
 # OpenMotion, the parts that don't fit in a package
 
-Motion Mode is a re-expression of OpenMotion for DSH: the 104 creative-direction
-cards ship with it as `motion-library`, and everything is written as plain
-HTML/CSS + a plan + a headless render. Upstream is a **Next.js Studio** with a
-project model, a component library and 1,380 template projects — 267 MB that
-cannot live in an npm package.
+Motion Mode is a re-expression of OpenMotion for DSH. The authored half already
+ships offline in `corpus/openmotion/` (94 MB): the 104 cards, the 287 motion
+studies, the 4 runnable templates, design systems, components, brand kits and
+examples — see the `motion-library` skill. What is *not* in the package is the
+product and its media: the **Next.js Studio**, the 1,380-project template
+gallery, and every video, large still and font the studies reference — the other
+~173 MB of a 267 MB checkout.
+
+Fetch that with:
 
 Get it in one command:
 

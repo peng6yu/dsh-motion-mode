@@ -14,7 +14,8 @@ Harness agent preset.
 | `library/skills/openmotion-*/SKILL.md` (96 recipe cards) | `skills/motion-mode/directions/recipes/<id>.md` + `catalog.json` | Apache-2.0 | The OpenMotion-host boilerplate was removed: the "install the production Skill / open a project / MCP tool discovery" paragraph, the `**Status:** recipe` line, and the `openmotion_*` tool instructions. The creative content (look table, motion beats, inputs, avoid, review, provenance) is kept verbatim. |
 | `skills/openmotion-director/references/sound-narrative.md`, `examples.md`, and producer references (`plan.md`, `build.md`, `review.md`) | `skills/motion-mode/references/` | Apache-2.0 | Rewritten for a preset with no OpenMotion host: the plan schema, timing contract, file layout, render loop and review checklist are new work describing this package's own scripts. Rules that survived (beats, easing, reading time, type floor, "opacity is never a style move", contact-sheet review) are credited at the end of each file. |
 | `library/skills/openmotion-*/` (104 creative-direction cards: `SKILL.md` + references, scripts, small assets) | `skills/motion-library/cards/<id>/` + `catalog.json` | Apache-2.0 | Copied verbatim, with `SKILL.md` renamed `card.md` and a one-line provenance header added. Media over 1 MB and video comparisons are not shipped (fetch the full checkout instead). The text of each card — Look / Motion / Type tables, rules, references — is unmodified. |
-| `studio/`, `library/design/`, `library/components/`, `library/brand-kits/`, `templates/`, `docs/`, `examples/` | not shipped; fetched on demand by `skills/openmotion-vendor/scripts/fetch-openmotion.mjs` | Apache-2.0 | Untouched checkout. The script records its source URL; nothing here is relicensed. |
+| `library/templates/catalog/` (287 motion studies), `template-library/` (4 runnable HyperFrames films), `library/design/`, `library/design-systems/`, `library/components/`, `library/brand-kits/`, `examples/` | `corpus/openmotion/` (9,117 files, 94.3 MB) | Apache-2.0, with the per-directory NOTICE files honoured | Copied verbatim by `tools/vendor-corpus.mjs`; no file edited. Videos, large stills and fonts over the size bar are not shipped — the manifest records exactly what was skipped (`corpus/openmotion/MANIFEST.json`). The upstream NOTICE and licence files ship beside their content and again under `licenses/openmotion/`. |
+| `studio/`, `templates/` (the 1,380-project gallery), `docs/`, `src/`, `web/`, `packages/`, `tests/` | not shipped; fetched on demand by `skills/openmotion-vendor/scripts/fetch-openmotion.mjs` | Apache-2.0 | Untouched checkout. The script records its source URL; nothing here is relicensed. |
 | `references/styles.json` → `scripts/style.mjs` | `skills/motion-mode/scripts/motion.mjs` | Apache-2.0 | The catalogue/validate/fonts commands were re-implemented without dependencies and without OpenMotion's `--need docx/pptx/xlsx` same-run export. `render.mjs` has no upstream counterpart; it is original (headless Chrome over CDP → ffmpeg). |
 
 ## What was not taken
@@ -36,13 +37,22 @@ brand's name.
 ## The rest
 
 `cordis.patch.yml`, the `motion-mode` and `openmotion-vendor` skill text,
-`scripts/`, `examples/`, `locale/`, `icon.svg` and `docs/` are original work,
-MIT licensed — see [LICENSE](LICENSE). The 104 library cards under
-`skills/motion-library/` are OpenMotion's Apache-2.0 text; the upstream licence
-ships verbatim at [licenses/Apache-2.0.txt](licenses/Apache-2.0.txt). `references/` is mixed: the files are written for this
-package, but the rules they carry were adapted from OpenMotion's own notes, so
-the four adapted files are Apache-2.0 (each ends with that line). Where a file
-is both, the more restrictive licence applies to the adapted part.
+`skills/motion-mode/scripts/render-template.mjs`, `tools/`, `locale/`,
+`icon.svg` and `docs/` are original work, MIT licensed — see
+[LICENSE](LICENSE). The 104 library cards under `skills/motion-library/` and
+everything under `corpus/openmotion/` are OpenMotion's Apache-2.0 material; the
+upstream licence ships verbatim at
+[licenses/Apache-2.0.txt](licenses/Apache-2.0.txt), and the per-directory
+notices at [licenses/openmotion/](licenses/openmotion/). `references/` is mixed:
+the files are written for this package, but the rules they carry were adapted
+from OpenMotion's own notes, so the four adapted files are Apache-2.0 (each ends
+with that line). Where a file is both, the more restrictive licence applies to
+the adapted part.
+
+The studies and templates reference third-party work — quoted video frames,
+brand screenshots, fonts, gsap — whose rights stay with their owners; the
+upstream NOTICE files say so and are shipped unchanged. Nothing here is
+relicensed by the Apache-2.0 text.
 
 `cordis.patch.yml` is generated from the installed `standard` preset so that
 every row stays verbatim; the generator is a one-off script and is not shipped.

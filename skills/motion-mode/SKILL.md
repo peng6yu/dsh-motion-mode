@@ -38,18 +38,45 @@ their place.
 
 - **motion-mode** (this one) — the process: direction → plan → composition →
   render → look → fix.
-- **motion-library** — 104 OpenMotion creative-direction cards, one per look
-  (bubble field, paper stop motion, liquid glass logo, editorial poster, …).
-  Load it when the brief names a concrete style, when the catalogue direction
-  feels too loose, or when you want a worked-out Look/Motion table to translate
-  into tokens and beats. Its own `scripts/library.mjs` lists, greps and prints
-  the cards (`list`, `grep "<word>"`, `show <id>`).
-- **openmotion-vendor** — upstream OpenMotion itself: the Studio app, 1,380
-  project templates, design systems, component library, brand kits, docs,
-  example films. Its own `scripts/fetch-openmotion.mjs` pulls the checkout once
-  (default `~/.dsh/motion/openmotion-main`); read from there. Load it only when
-  the user asks to run or see upstream itself, or when a card's assets are
-  missing from the package.
+- **motion-library** — OpenMotion's own material, vendored: 104
+  creative-direction cards, **287 authored motion studies** (style board,
+  tokens, inferred timeline, authoring notes) and **4 runnable HyperFrames
+  templates**. Its `scripts/library.mjs` is the index: `list`, `show <id>`,
+  `grep <word>`, `studies <word>`, `study <id>`, `templates`, `template <id>`,
+  `corpus`.
+- **openmotion-vendor** — the rest of upstream OpenMotion (Studio app, the
+  1,380-template gallery, brand kits' source, docs, example films, and every
+  video/image the corpus dropped). `scripts/fetch-openmotion.mjs` pulls the
+  whole checkout once (default `~/.dsh/motion/openmotion-main`); load it only
+  when the user asks to run upstream itself or a study needs its heavy media.
+
+## Two ways in
+
+**A. Film an official template.** Four templates ship playable
+(`corpus/openmotion/template-library`): `product-promo`, `nyt-graph`,
+`decision-tree`, `openmotion-welcome`. They are real HyperFrames compositions —
+paused gsap timelines on `window.__timelines`, scenes fetched from
+`data-composition-src` — and the bundled `scripts/render-template.mjs` drives
+that contract directly:
+
+```bash
+node skills/motion-mode/scripts/render-template.mjs --id product-promo --out film/out.mp4
+```
+
+Use this when the brief fits a template's shape, when the user says "like the
+OpenMotion one", or when you need a proven look fast. You may edit the copy in
+its `index.html`/`compositions/*.html` and re-render; the timing lives in its
+own gsap code, so a new beat means editing the timeline, not `plan.json`.
+
+**B. Author a composition.** The seven stages below — a plan you can check,
+then an `index.html` that is a pure function of `t`. Use this for anything the
+templates do not cover, and whenever the user wants their own words and brand.
+
+Between the two: the **287 studies** are not playable films but authored style
+boards — `library.mjs study <id>` prints the canvas, duration, `style.json`
+tokens and narrative stages, and points at `source/preview.html` (the board)
+and `source/motion.md` (the authoring notes). Read one when you need to know
+*how* a look is built before you build it; take its tokens into `plan.json`.
 
 ## What "done" means
 
@@ -287,6 +314,8 @@ Say what exists and how to change it:
 | `node scripts/motion.mjs init <dir> --direction <id>` | scaffold `plan.json` + `index.html` |
 | `node scripts/motion.mjs fonts <plan.json> <dir>` | optional: subset Google Fonts into `dir/assets/fonts` |
 | `node scripts/render.mjs <index.html> [--out dir] [--fps n] [--seconds n] [--size WxH] [--stills t,t] [--keep-frames]` | render to MP4 + poster + contact sheet |
+| `node scripts/render-template.mjs --id <template> [--out file] [--fps n] [--seconds n] [--still t,t]` | film an official HyperFrames template |
+| `node ../motion-library/scripts/library.mjs studies \| study <id> \| templates \| template <id> \| corpus` | browse the vendored official corpus |
 
 ## References
 

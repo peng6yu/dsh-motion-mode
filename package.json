@@ -1,7 +1,7 @@
 {
   "name": "dsh-motion-mode",
-  "version": "0.1.0",
-  "description": "A motion-direction agent preset for DeepSeek Harness: Standard mode plus a film pass — choose one of 119 motion directions, plan it in scenes and beats, build a deterministic HTML composition, render it to MP4 with the bundled renderer, then watch the frames and fix what they show. Ships 23 style cards, 96 recipe cards and two scripts.",
+  "version": "0.2.0",
+  "description": "A motion-pass agent preset for DeepSeek Harness — 119 built-in directions plus OpenMotion's own corpus offline (104 cards, 287 studies, 4 runnable templates), a plan a checker refuses until it is readable, and a dependency-free HTML-to-MP4 renderer.",
   "keywords": [
     "dsh-plugin",
     "deepseek-harness",
@@ -32,6 +32,8 @@
     "README.zh.md",
     "LICENSE",
     "assets",
+    "corpus",
+    "tools",
     "ATTRIBUTION.md"
   ],
   "repository": {
@@ -136,6 +138,8 @@
   },
   "scripts": {
     "check": "node tools/check-skills.mjs",
-    "prepublishOnly": "node tools/check-skills.mjs"
+    "prepublishOnly": "node tools/check-skills.mjs",
+    "vendor:corpus": "node tools/vendor-corpus.mjs",
+    "render:template": "node skills/motion-mode/scripts/render-template.mjs"
   }
 }

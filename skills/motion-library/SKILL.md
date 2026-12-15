@@ -1,6 +1,6 @@
 ---
 name: motion-library
-description: The 104 OpenMotion creative-direction cards — one per look (bubble field, stop motion, multicam edit, liquid glass logo, countdown, editorial poster, …). Load one when the user has a look in mind, or when Motion Mode's directions feel too abstract. Each card carries a Look/Motion/Type table, its own references and optional scripts.
+description: OpenMotion's own material, vendored — 104 creative-direction cards (one per look), 287 authored motion studies with style boards and authoring notes, and 4 runnable HyperFrames templates. Load when the user has a look in mind, when Motion Mode's directions feel too abstract, or when a film should start from an official template instead of from scratch.
 ---
 
 # Motion library
@@ -26,6 +26,37 @@ your per-scene beats.
    directly — it is markdown, and `references/` next to it holds longer notes).
 3. Write the film with Motion Mode: `plan.json` first, `motion.mjs check`,
    then the HTML composition.
+
+## The official corpus
+
+`corpus/openmotion/` is upstream OpenMotion itself, vendored offline (94 MB,
+9,117 files) so a film never needs a network round trip:
+
+| what | where | how many | what it is for |
+| --- | --- | --- | --- |
+| cards | `cards/<id>/card.md` | 104 | a looked-up look, as a Look/Motion/Type table |
+| studies | `corpus/openmotion/library/templates/catalog/` | 287 | authored motion studies: `style.json` tokens, inferred timeline, `motion.md` notes, a style board at `source/preview.html` |
+| runnable templates | `corpus/openmotion/template-library/` | 4 | playable HyperFrames films (`product-promo`, `nyt-graph`, `decision-tree`, `openmotion-welcome`) |
+| design + craft | `corpus/openmotion/library/design/` | — | design systems, scenarios, craft notes |
+| components | `corpus/openmotion/library/components/` | — | title reveals, showcases, a registry |
+| brand kits | `corpus/openmotion/library/brand-kits/` | — | brand catalogues and assets |
+| examples + skills | `corpus/openmotion/examples/`, `library/skills/` | — | finished films to read, and the writing methodology behind the cards |
+
+```bash
+node scripts/library.mjs corpus                  # counts, sizes, what was skipped
+node scripts/library.mjs studies <word>          # search 287 studies by name/summary
+node scripts/library.mjs study <id>              # tokens + narrative stages + file paths
+node scripts/library.mjs templates               # the 4 playable films
+node scripts/library.mjs template <id>           # files + the HyperFrames contract
+```
+
+Heavy media (videos, large stills, fonts a study references) was left out to
+keep the package installable; `skills/openmotion-vendor/scripts/fetch-openmotion.mjs`
+pulls the full upstream checkout when a study needs it.
+
+A study is **reference, not a film**: its board explains how a look is built and
+its timeline is inferred from representative frames. Take the tokens and the
+motion logic into `plan.json`; do not try to render the board itself.
 
 ## The cards
 

@@ -1,0 +1,49 @@
+{
+  "source": "nexu-io/openmotion/template-library",
+  "items": [
+    {
+      "id": "decision-tree",
+      "title": "Decision Tree",
+      "description": "Animated flowchart with branching paths",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "duration": 10,
+      "entry": "corpus/openmotion/template-library/decision-tree/index.html"
+    },
+    {
+      "id": "nyt-graph",
+      "title": "NYT Graph",
+      "description": "Animated data chart in print editorial style",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "duration": 15,
+      "entry": "corpus/openmotion/template-library/nyt-graph/index.html"
+    },
+    {
+      "id": "openmotion-welcome",
+      "title": "OpenMotion Welcome",
+      "description": "Editable official welcome film with typography, motion gallery and a rounded 3D brand mark.",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "duration": 37.3,
+      "entry": "corpus/openmotion/template-library/openmotion-welcome/index.html"
+    },
+    {
+      "id": "product-promo",
+      "title": "Product Promo",
+      "description": "Multi-scene product showcase with SVG assets",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "duration": 20,
+      "entry": "corpus/openmotion/template-library/product-promo/index.html"
+    }
+  ]
+}
